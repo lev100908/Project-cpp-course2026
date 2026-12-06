@@ -29,7 +29,7 @@ inline void drawPixelText(sf::RenderWindow& window,
 
         for (const char* path : paths)
         {
-            if (font.openFromFile(path))
+            if (font.loadFromFile(path))
                 return true;
         }
 
@@ -40,7 +40,8 @@ inline void drawPixelText(sf::RenderWindow& window,
     if (!font_loaded || text.empty())
         return;
 
-    sf::Text drawable(font);
+    sf::Text drawable;
+    drawable.setFont(font);
     drawable.setString(text);
     drawable.setCharacterSize(static_cast<unsigned int>(
         std::max(1.f, std::round(scale * 7.f))));
@@ -48,7 +49,7 @@ inline void drawPixelText(sf::RenderWindow& window,
 
     // Центрируем строку по горизонтали и выравниваем верхнюю границу по y.
     const sf::FloatRect bounds = drawable.getLocalBounds();
-    drawable.setOrigin({bounds.position.x + bounds.size.x / 2.f, bounds.position.y});
+    drawable.setOrigin(bounds.left + bounds.width / 2.f, bounds.top);
     drawable.setPosition({center_x, y});
 
     window.draw(drawable);
