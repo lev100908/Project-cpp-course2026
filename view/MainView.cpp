@@ -1,8 +1,9 @@
+
 #include "MainView.h"
 #include <utility>
 
 MainView::MainView()
-    : window_(sf::VideoMode({Config::WINDOW_WIDTH, Config::WINDOW_HEIGHT}),
+    : window_(sf::VideoMode(Config::WINDOW_WIDTH, Config::WINDOW_HEIGHT),
               "Tetris", sf::Style::Titlebar | sf::Style::Close)
 {
     window_.setFramerateLimit(120);
@@ -24,14 +25,17 @@ void MainView::draw(const Config::DisplayBoard& board, int score)
     window_.display();
 }
 
-bool MainView::isOpen() const { return window_.isOpen(); }
+bool MainView::isOpen() const
+{
+    return window_.isOpen();
+}
+
 bool MainView::pollEvent(sf::Event& event)
 {
-    if (auto e = window_.pollEvent())
-    {
-        event = *e;
-        return true;
-    }
-    return false;
+    return window_.pollEvent(event);
 }
-void MainView::close() { window_.close(); }
+
+void MainView::close()
+{
+    window_.close();
+}
