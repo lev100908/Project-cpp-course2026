@@ -1,12 +1,17 @@
 #include "TetraminoStrategyFabric.h"
+#include <chrono>
 #include <random>
 
 TetraminoComponents StrategyFactory::createRandomStrategy()
 {
-    std::random_device rd;
+    static std::mt19937 gen(
+        static_cast<unsigned int>(
+            std::chrono::steady_clock::now().time_since_epoch().count()
+        )
+    );
     std::uniform_int_distribution<int> dist(0, static_cast<int>(Config::TetraminoType::len) - 1);
 
-    Config::TetraminoType random_tetramino_type = static_cast<Config::TetraminoType>(dist(rd));
+    Config::TetraminoType random_tetramino_type = static_cast<Config::TetraminoType>(dist(gen));
 
     switch (random_tetramino_type) {
         case Config::TetraminoType::I:
@@ -37,6 +42,6 @@ TetraminoComponents StrategyFactory::createRandomStrategy()
         case Config::TetraminoType::L:
             return {std::make_unique<LStrategy>(),
                 std::make_shared<LTetraminoCellState>()};
-        }
+    }
     return {};
 }
